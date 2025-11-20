@@ -1,0 +1,65 @@
+<section class="gallery-section">
+  <!-- Decorative fashion line drawings -->
+  <div class="decor decor-top-left" aria-hidden="true">
+    <svg viewBox="0 0 160 160" width="140" height="140" class="draw-svg">
+      <path d="M20,50 C40,30 70,30 90,50 L110,90 C100,120 60,120 50,90 L35,60 Z" class="draw-path"/>
+      <path d="M58,52 C66,62 84,62 92,52" class="draw-path"/>
+      <path d="M110,90 C120,100 128,120 120,130" class="draw-path"/>
+    </svg>
+  </div>
+  <div class="decor decor-top-right" aria-hidden="true">
+    <svg viewBox="0 0 160 160" width="140" height="140" class="draw-svg">
+      <path d="M30,40 L130,40 C120,70 110,110 100,130 L60,130 C50,110 40,70 30,40 Z" class="draw-path"/>
+      <path d="M50,50 L60,120" class="draw-path"/>
+      <path d="M80,50 L80,120" class="draw-path"/>
+      <path d="M110,50 L100,120" class="draw-path"/>
+    </svg>
+  </div>
+  <div class="decor decor-bottom-left" aria-hidden="true">
+    <svg viewBox="0 0 160 160" width="120" height="120" class="draw-svg">
+      <path d="M80,40 C80,30 70,28 64,34 C58,40 58,48 64,52 L80,62 L20,100 L140,100 Z" class="draw-path"/>
+    </svg>
+  </div>
+  <div class="decor decor-bottom-right" aria-hidden="true">
+    <svg viewBox="0 0 160 160" width="120" height="120" class="draw-svg">
+      <path d="M30,100 C60,100 90,105 120,110 C135,113 140,120 130,125 L60,125 C50,122 40,112 30,100 Z" class="draw-path"/>
+    </svg>
+  </div>
+
+  <!-- Animated headline -->
+  <div class="headline">
+    <h1 class="signing">
+      <span *ngFor="let phrase of phrases; let i = index"
+            class="phrase"
+            [class.active]="i === activePhrase">
+        {{ phrase }}
+      </span>
+    </h1>
+    <p class="sub">
+      Behind the scenes of <strong>HeshD</strong> — tap an item to reveal and copy the unique code.
+    </p>
+  </div>
+
+  <!-- Gallery grid -->
+  <div class="gallery container">
+    <div class="grid">
+      <article class="item"
+               *ngFor="let it of items"
+               (mousemove)="onCardMove($event, it.id)"
+               [style.--mx.px]="hover[it.id]?.x"
+               [style.--my.px]="hover[it.id]?.y">
+        <div class="thumb" [style.backgroundImage]="'url(' + it.src + ')'"></div>
+        <div class="meta">
+          <h3 class="title">{{ it.title }}</h3>
+          <div class="code">
+            <span class="value">{{ it.code }}</span>
+            <button class="copy" (click)="copy(it.code)">Copy</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" [class.show]="toast.show">{{ toast.text }}</div>
+</section>

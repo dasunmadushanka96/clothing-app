@@ -1,0 +1,156 @@
+<section class="shop">
+    <!-- Animated signing headline -->
+    <div class="headline">
+        <span class="ink-bg"></span>
+        <h1 class="signing">
+            <span *ngFor="let phrase of phrases; let i = index" class="phrase" [class.active]="i === activePhrase">
+                {{ phrase }}
+            </span>
+        </h1>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters container">
+        <div class="filter-row">
+            <!-- Sizes -->
+            <div class="sizes">
+                <span class="filter-label">Sizes</span>
+                <button *ngFor="let s of sizeOptions" class="chip" [class.active]="selectedSizes.has(s)"
+                    (click)="toggleSize(s)">
+                    {{ s }}
+                </button>
+            </div>
+
+            <!-- Price -->
+            <div class="price">
+                <span class="filter-label">Max Price</span>
+                <input type="range" min="3000" max="15000" step="500" [(ngModel)]="maxPriceLkr">
+                <span class="price-show">LKR {{ maxPriceLkr }} ({{ usd(maxPriceLkr) }})</span>
+            </div>
+
+            <!-- Search -->
+            <div class="search">
+                <input class="search-input" type="text" [(ngModel)]="searchText"
+                    placeholder="Search by title, size, name, color, dress type..." />
+                <button class="btn btn-dark">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid 3 x 4 -->
+    <div class="grid container">
+        <div class="card" *ngFor="let p of filtered" (click)="openModal(p)">
+            <!-- In-stock ribbon -->
+            <div class="ribbon" *ngIf="p.inStock > 0">In Stock</div>
+
+            <!-- Image -->
+            <div class="thumb" [style.backgroundImage]="'url(' + p.imgFront + ')'"></div>
+
+            <!-- Content -->
+            <div class="info">
+                <h3 class="title">{{ p.title }}</h3>
+                <div class="price">
+                    <span class="lkr">LKR {{ p.priceLkr }}</span>
+                    <span class="usd">({{ usd(p.priceLkr) }})</span>
+                </div>
+                <div class="sizes-line">
+                    <span *ngFor="let s of p.sizes" class="size-pill">{{ s }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-backdrop" *ngIf="modalOpen" (click)="closeModal()"></div>
+    <div class="modal" *ngIf="modalOpen" role="dialog" aria-modal="true">
+        <button class="close" (click)="closeModal()" aria-label="Close">×</button>
+
+        <div class="modal-body">
+            <div class="media">
+                <div class="media-tabs">
+                    <button [class.active]="view==='front'" (click)="setView('front')">Front</button>
+                    <button [class.active]="view==='back'" (click)="setView('back')">Back</button>
+                    <button [class.active]="view==='side'" (click)="setView('side')">Side</button>
+                </div>
+
+                <!-- Zoomable image -->
+                <div class="zoom-wrap" (wheel)="onZoom($event)" (mousemove)="onImageMove($event)">
+                    <img [src]="view==='front' ? selected?.imgFront : (view==='back' ? selected?.imgBack : selected?.imgSide)"
+                        [style.transform]="'scale(' + zoom + ')'"
+                        [style.transformOrigin]="zoomOrigin.x + '% ' + zoomOrigin.y + '%'" alt="Product view" />
+                </div>
+            </div>
+
+            <div class="details">
+                <h2 class="title">{{ selected?.title }}</h2>
+
+                <div class="meta">
+                    <div class="price">
+                        LKR {{ selected?.priceLkr }} <span class="usd">({{ selected ? usd(selected.priceLkr) : ''
+                            }})</span>
+                    </div>
+                    <div class="stock">
+                        <span class="shake" *ngIf="selected?.inStock === 1">Only 1 left!</span>
+                    </div>
+                    <div class="code">
+                        Code: <span class="code-value">{{ selected?.code }}</span>
+                        <button class="copy" (click)="copyCode(selected!.code)">Copy</button>
+                    </div>
+                </div>
+
+                <div class="attributes">
+                    <div class="attr">
+                        <span class="label">Color:</span> <span>{{ selected?.color }}</span>
+                    </div>
+                    <div class="attr">
+                        <span class="label">Dress Type:</span> <span>{{ selected?.dressType || 'Satin' }}</span>
+                    </div>
+                    <div class="attr">
+                        <span class="label">Available Sizes:</span>
+                        <span class="size-pill" *ngFor="let s of selected?.sizes">{{ s }}</span>
+                    </div>
+                </div>
+
+                <a class="btn btn-dark" [href]="waOrderLink(selected!)" target="_blank" rel="noopener">
+                    Share code via WhatsApp to order (COD)
+                </a>
+
+                <!-- Social profiles -->
+                <div class="social">
+                    <a [href]="brandProfiles.facebook" target="_blank" rel="noopener" class="social-link fb"
+                        aria-label="Facebook">Facebook</a>
+                    <a [href]="brandProfiles.whatsappOrder" target="_blank" rel="noopener" class="social-link wa"
+                        aria-label="WhatsApp">WhatsApp</a>
+                    <a [href]="brandProfiles.instagram" target="_blank" rel="noopener" class="social-link ig"
+                        aria-label="Instagram">Instagram</a>
+                    <a [href]="brandProfiles.linkedin" target="_blank" rel="noopener" class="social-link li"
+                        aria-label="LinkedIn">LinkedIn</a>
+                </div>
+
+                <!-- Expandable product information -->
+                <details class="product-info">
+                    <summary>PRODUCT INFORMATION</summary>
+
+                    <div class="info-block">
+                        <h4>Product Specific (Avg. Measurement - Inches)</h4>
+                        <p><strong>Chest:</strong> Xs - 29.5 , S -31 , M - 33 , L -35 , Xl - 37, Xxl - 39</p>
+                        <p><strong>Waist:</strong> Xs -23 , S -24.5 , M -26.5 , L - 28.5 , Xl -30.5 , Xxl - 32.5</p>
+                        <p><strong>Length:</strong> Xs-15, S-15.5, M-16, L-16.5, Xl-17, Xxl-17.5</p>
+
+                        <p><strong>Material:</strong> Velvet</p>
+                        <p><strong>Color:</strong> Navy Blue</p>
+                        <p><strong>Fit Type:</strong> Regular Fit</p>
+                        <p><strong>Stretch:</strong> No Stretch</p>
+                        <p><strong>Style:</strong> Long sleeve, Waist tie</p>
+                        <p><strong>Accessories:</strong> Zipper</p>
+                        <p><strong>Model Size:</strong> S</p>
+                        <p><strong>Wash &amp; Care:</strong> Normal Wash</p>
+
+                        <p class="note">Note: Product Colour May Slightly Vary Due To Photographic Lighting Sources Or
+                            Your Monitor Setting.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>

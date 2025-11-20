@@ -1,0 +1,78 @@
+<nav class="navbar navbar-fixed bg-white shadow-sm">
+  <div class="container-fluid nav-container">
+    <!-- Left: Brand -->
+    <a class="brand d-flex align-items-center gap-2"
+       [routerLink]="'/'"
+       aria-label="HeshD Fashions">
+      <img src="assests/logo-heshd.svg" alt="HeshD logo" class="brand-logo" />
+      <span class="brand-text">
+        <span class="brand-heshd">HeshD</span>
+        <span class="brand-fashions">Fashions</span>
+      </span>
+    </a>
+
+    <!-- Mobile toggle -->
+    <button class="navbar-toggler"
+            type="button"
+            (click)="toggleMenu()"
+            [attr.aria-expanded]="isMenuOpen"
+            aria-label="Toggle navigation">
+      <span class="toggler-bar"></span>
+      <span class="toggler-bar"></span>
+      <span class="toggler-bar"></span>
+    </button>
+
+    <!-- Center: Navigation -->
+    <div class="nav-links" [class.open]="isMenuOpen">
+      <ul class="nav-list">
+        <li>
+          <a [routerLink]="'/'"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }"
+             class="nav-link"
+             (click)="toggleMenu()">Home</a>
+        </li>
+        <li>
+          <a [routerLink]="'/newarrivals'"
+             routerLinkActive="active"
+             class="nav-link"
+             (click)="toggleMenu()">Gallery</a>
+        </li>
+        <li>
+  <a [routerLink]="'/shop'"
+     routerLinkActive="active"
+     class="nav-link nav-link-with-icon"
+     (click)="toggleMenu()">
+    <span class="nav-icon" aria-hidden="true">
+      <!-- Minimal cart icon (inline SVG) -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M6 6h15l-1.8 8.1a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L6 6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6 6L5 3H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9.5" cy="18.5" r="1.5" fill="currentColor"/>
+        <circle cx="17.5" cy="18.5" r="1.5" fill="currentColor"/>
+      </svg>
+    </span>
+    <span> Shop</span>
+  </a>
+</li>
+        <!-- <li>
+          <a [routerLink]="'/shop'"
+             routerLinkActive="active"
+             class="nav-link"
+             (click)="toggleMenu()">Shop</a>
+        </li> -->
+        <li>
+          <a [routerLink]="'/upcoming'"
+             routerLinkActive="active"
+             class="nav-link"
+             (click)="toggleMenu()">Upcoming</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right: Reserved (optional future icons) -->
+    <div class="right-slot d-none d-md-flex align-items-center gap-3">
+      <!-- Placeholder for search/user/cart icons later -->
+    </div>
+  </div>
+</nav>

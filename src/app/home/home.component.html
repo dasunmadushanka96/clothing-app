@@ -1,0 +1,108 @@
+<section class="hero">
+  <div class="hero-grid container-fluid">
+    <!-- Left side: 2 windows -->
+    <div class="windows windows-left">
+      <div class="window" *ngFor="let p of panels.slice(0, 2)" [class.animating]="p.animating">
+        <div class="img current" [style.backgroundImage]="'url(' + p.src + ')'"></div>
+        <div class="img next" *ngIf="p.nextSrc" [style.backgroundImage]="'url(' + p.nextSrc + ')'"></div>
+        <div class="gloss"></div>
+      </div>
+    </div>
+
+    <!-- Center message -->
+    <div class="center-panel">
+      <h1 class="brand-title">
+        <span class="brand-heshd">HeshD</span>
+        <span class="brand-fashions">Fashion</span>
+      </h1>
+      <p class="brand-sub">Black & White • Minimal • Modern</p>
+      <a class="btn btn-dark btn-lg shop-btn" [routerLink]="'/shop'">Shop Now</a>
+    </div>
+
+    <!-- Right side: 2 windows -->
+    <div class="windows windows-right">
+      <div class="window" *ngFor="let p of panels.slice(2, 4)" [class.animating]="p.animating">
+        <div class="img current" [style.backgroundImage]="'url(' + p.src + ')'"></div>
+        <div class="img next" *ngIf="p.nextSrc" [style.backgroundImage]="'url(' + p.nextSrc + ')'"></div>
+        <div class="gloss"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Decorative fashion line drawings -->
+  <div class="decor decor-top-left" aria-hidden="true">
+    <!-- Minimal blouse line art -->
+    <svg viewBox="0 0 160 160" width="160" height="160" class="draw-svg">
+      <path d="M20,50 
+               C40,30 70,30 90,50 
+               L110,90 
+               C100,120 60,120 50,90 
+               L35,60 Z"
+            class="draw-path"/>
+      <!-- collar -->
+      <path d="M58,52 C66,62 84,62 92,52" class="draw-path"/>
+      <!-- sleeve suggestion -->
+      <path d="M110,90 C120,100 128,120 120,130" class="draw-path"/>
+    </svg>
+  </div>
+
+  <div class="decor decor-top-right" aria-hidden="true">
+    <!-- Minimal skirt/pleats line art -->
+    <svg viewBox="0 0 160 160" width="160" height="160" class="draw-svg">
+      <path d="M30,40 L130,40 
+               C120,70 110,110 100,130 
+               L60,130 
+               C50,110 40,70 30,40 Z" class="draw-path"/>
+      <!-- pleats -->
+      <path d="M50,50 L60,120" class="draw-path"/>
+      <path d="M80,50 L80,120" class="draw-path"/>
+      <path d="M110,50 L100,120" class="draw-path"/>
+    </svg>
+  </div>
+
+  <div class="decor decor-bottom-left" aria-hidden="true">
+    <!-- Hanger icon line art -->
+    <svg viewBox="0 0 160 160" width="140" height="140" class="draw-svg">
+      <path d="M80,40 
+               C80,30 70,28 64,34 
+               C58,40 58,48 64,52 
+               L80,62 
+               L20,100 L140,100 Z" class="draw-path"/>
+    </svg>
+  </div>
+
+  <div class="decor decor-bottom-right" aria-hidden="true">
+    <!-- Shoe silhouette line art -->
+    <svg viewBox="0 0 160 160" width="150" height="150" class="draw-svg">
+      <path d="M30,100 
+               C60,100 90,105 120,110 
+               C135,113 140,120 130,125 
+               L60,125 
+               C50,122 40,112 30,100 Z" class="draw-path"/>
+    </svg>
+  </div>
+
+
+<!-- Existing desktop hero stays as-is -->
+
+<!-- MOBILE HERO (visible only on small screens) -->
+<section class="hero-mobile">
+  <div class="mobile-window" [class.animating]="panels[0].animating">
+    <div class="img current" [style.backgroundImage]="'url(' + panels[0].src + ')'"></div>
+    <div class="img next" *ngIf="panels[0].nextSrc" [style.backgroundImage]="'url(' + panels[0].nextSrc + ')'"></div>
+    <div class="gloss"></div>
+  </div>
+
+  <div class="mobile-center">
+    <h1 class="brand-title">
+      <span class="brand-heshd">HeshD</span>
+      <span class="brand-fashions">Fashion</span>
+    </h1>
+    <p class="brand-sub">Black & White • Minimal • Modern</p>
+    <a class="btn btn-dark btn-lg shop-btn" [routerLink]="'/shop'">Shop Now</a>
+  </div>
+</section>
+
+<app-gomecards></app-gomecards>

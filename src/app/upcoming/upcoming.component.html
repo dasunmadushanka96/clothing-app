@@ -1,0 +1,73 @@
+<section class="upcoming">
+  <!-- Intro / effective text with animation -->
+  <div class="intro">
+    <h1 class="signing">
+      <span *ngFor="let phrase of phrases; let i = index"
+            class="phrase"
+            [class.active]="i === activePhrase">
+        {{ phrase }}
+      </span>
+    </h1>
+    <p class="sub">
+      These are the upcoming designs of <strong>HeshD</strong>.
+      If you want one, <a [href]="whatsapp" target="_blank" rel="noopener">WhatsApp us</a> to make it to your fit —
+      <em>first come, first serve.</em>
+    </p>
+  </div>
+
+  <!-- Film-frame slideshow -->
+  <div class="film-slider"
+       (pointerdown)="pause()"
+       (pointerup)="resume()"
+       (mouseleave)="resume()">
+    <!-- Active slide frame -->
+    <div class="film-frame">
+      <div class="frame-img" [style.backgroundImage]="'url(' + slides[index].src + ')'"></div>
+
+      <!-- Decorative film perforations -->
+      <span class="holes holes-top" aria-hidden="true"></span>
+      <span class="holes holes-bottom" aria-hidden="true"></span>
+
+      <!-- Overlay shown while paused -->
+      <div class="overlay" [class.show]="paused">
+        <h3 class="title">{{ slides[index].title }}</h3>
+        <div class="code">
+          Code: <span class="value">{{ slides[index].code }}</span>
+          <button class="copy" (click)="copy(slides[index].code)">Copy</button>
+        </div>
+        <a class="btn btn-dark reserve"
+           [href]="waReserveLink(slides[index])"
+           target="_blank" rel="noopener">
+          WhatsApp to reserve
+        </a>
+        <p class="hint">Touch to pause • Tap copy to get the code</p>
+      </div>
+    </div>
+
+    <!-- Prev/Next (optional) -->
+    <div class="nav">
+      <button class="nav-btn" (click)="prev()" aria-label="Previous">‹</button>
+      <button class="nav-btn" (click)="next()" aria-label="Next">›</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" [class.show]="toast.show">{{ toast.text }}</div>
+  </div>
+
+  <!-- CTA Card: Shop Now -->
+  <section class="cta container"
+           (mousemove)="onCardMove($event)">
+    <article class="cta-card"
+             [style.--mx.px]="hover.x"
+             [style.--my.px]="hover.y"
+             [routerLink]="'/shop'">
+      <div class="bg"></div>
+      <div class="overlay"></div>
+      <div class="content">
+        <h2>Shop Now</h2>
+        <p>Explore ready-to-wear pieces in bold monochrome, crafted for motion.</p>
+        <span class="btn btn-light pill">Go to Shop</span>
+      </div>
+    </article>
+  </section>
+</section>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="50" viewBox="0 0 180 50">
+  <!-- Background transparent -->
+  <rect width="100%" height="100%" fill="transparent"/>
+  
+  <!-- Brand Text -->
+  <text x="10" y="32" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#111">
+    HeshD
+  </text>
+  
+  <!-- Curly Font for Fashions -->
+  <text x="95" y="32" font-family="'Pacifico', cursive" font-size="22" fill="#111">
+    Fashions
+  </text>
+  
+  <!-- Optional underline accent -->
+  <line x1="10" y1="38" x2="170" y2="38" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+</svg>

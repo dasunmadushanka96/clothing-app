@@ -1,0 +1,46 @@
+<!-- Feature Cards Section -->
+<section class="features container">
+  <div class="features-grid">
+    <!-- Card: Shop Now -->
+    <article
+      class="feature-card card-shop"
+      (mousemove)="onHover($event, 'shop')"
+      (mouseleave)="onLeave('shop')"
+      [style.--mx.px]="hover.shop.x"
+      [style.--my.px]="hover.shop.y"
+      [style.--tx.px]="hover.shop.tx"
+      [style.--ty.px]="hover.shop.ty"
+    >
+      <div class="bg"></div>
+      <div class="overlay"></div>
+      <div class="content">
+        <h2 class="title">Shop Now</h2>
+        <p class="desc">
+          Discover curated essentials in monochrome elegance. From statement tops to tailored silhouettes—crafted to move with you.
+        </p>
+        <a class="btn btn-light btn-lg cta" [routerLink]="'/shop'" aria-label="Go to Shop">Shop Now</a>
+      </div>
+    </article>
+
+    <!-- Card: New Arrivals -->
+    <article
+      class="feature-card card-new"
+      (mousemove)="onHover($event, 'new')"
+      (mouseleave)="onLeave('new')"
+      [style.--mx.px]="hover.new.x"
+      [style.--my.px]="hover.new.y"
+      [style.--tx.px]="hover.new.tx"
+      [style.--ty.px]="hover.new.ty"
+    >
+      <div class="bg"></div>
+      <div class="overlay"></div>
+      <div class="content">
+        <h2 class="title">New Arrivals</h2>
+        <p class="desc">
+          Fresh drops in contemporary cuts and refined textures. Be first to wear the season’s highlights—exclusively at HeshD.
+        </p>
+        <a class="btn btn-light btn-lg cta" [routerLink]="'/newarrivals'" aria-label="Go to New Arrivals">Explore</a>
+      </div>
+    </article>
+  </div>
+</section>

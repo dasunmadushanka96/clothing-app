@@ -1,0 +1,156 @@
+/* Import curly font for "Fashions" */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+/* System font stack for clarity */
+:host {
+  --black: #111;
+  --white: #fff;
+  --muted: #666;
+  --border: #eaeaea;
+}
+
+/* Fixed navbar with subtle shadow */
+.navbar-fixed {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Bootstrap shadow tweak for crispness */
+.shadow-sm {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Container layout */
+.nav-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* left brand | center nav | right slot */
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+/* Brand styling */
+.brand {
+  text-decoration: none;
+  color: var(--black);
+}
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+.brand-heshd {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+.brand-fashions {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.2rem;
+  color: var(--black);
+}
+
+/* Center nav */
+.nav-links {
+  justify-self: center;
+}
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nav-link {
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  padding: 6px 2px;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--black);
+  transition: width 160ms ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Right slot (future icons) */
+.right-slot {
+  justify-self: end;
+}
+
+/* Toggler (custom minimal hamburger) */
+.navbar-toggler {
+  display: none; /* visible only on small screens */
+  border: none;
+  background: transparent;
+  padding: 6px;
+}
+.toggler-bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--black);
+  margin: 5px 0;
+}
+
+/* Responsive behavior */
+@media (max-width: 992px) {
+  .nav-container {
+    grid-template-columns: 1fr auto auto; /* brand | toggler | (right hidden) */
+  }
+  .right-slot {
+    display: none !important;
+  }
+  .navbar-toggler {
+    display: inline-block;
+  }
+  .nav-links {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+    display: none;
+  }
+  .nav-links.open {
+    display: block;
+  }
+  .nav-list {
+    flex-direction: column;
+    gap: 0;
+  }
+  .nav-link {
+    display: block;
+    padding: 12px 16px;
+  }
+}
+
+/* High-contrast focus for accessibility */
+.nav-link:focus,
+.navbar-toggler:focus {
+  outline: 2px dashed var(--black);
+  outline-offset: 3px;
+}
+
+

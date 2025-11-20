@@ -1,0 +1,113 @@
+<footer class="site-footer">
+  <!-- Decorative fashion line drawings -->
+  <div class="decor decor-top-left" aria-hidden="true">
+    <svg viewBox="0 0 160 160" width="120" height="120" class="draw-svg">
+      <path d="M20,50 C40,30 70,30 90,50 L110,90 C100,120 60,120 50,90 L35,60 Z" class="draw-path"/>
+      <path d="M58,52 C66,62 84,62 92,52" class="draw-path"/>
+    </svg>
+  </div>
+  <div class="decor decor-top-right" aria-hidden="true">
+    <svg viewBox="0 0 160 160" width="120" height="120" class="draw-svg">
+      <path d="M30,40 L130,40 C120,70 110,110 100,130 L60,130 C50,110 40,70 30,40 Z" class="draw-path"/>
+    </svg>
+  </div>
+
+  <div class="container footer-grid">
+    <!-- Brand / Mission -->
+    <section class="footer-col brand">
+      <a class="brand-link d-flex align-items-center gap-2" [routerLink]="'/'" aria-label="HeshD Fashions">
+        <img src="assests/logo-heshd.svg" alt="HeshD logo" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-heshd">HeshD</span>
+          <span class="brand-fashions">Fashions</span>
+        </span>
+      </a>
+      <p class="muted mt-2">
+        Monochrome, minimal, modern. Ready‑to‑wear pieces crafted for motion and comfort.
+      </p>
+
+      <!-- Newsletter -->
+      <div class="newsletter mt-3">
+        <label for="newsletter-email" class="label">Subscribe for updates</label>
+        <div class="subscribe">
+          <input id="newsletter-email" type="email" placeholder="Your email" #emailInput>
+          <button class="btn btn-light" (click)="onSubscribe(emailInput)">Subscribe</button>
+        </div>
+        <small class="hint">We’ll only send essential drops. You can opt out anytime.</small>
+      </div>
+    </section>
+
+    <!-- Explore -->
+    <section class="footer-col">
+      <h3 class="col-title">Explore</h3>
+      <nav class="links">
+        <a [routerLink]="'/'">Home</a>
+        <a [routerLink]="'/gallery'">Gallery</a>
+        <a [routerLink]="'/shop'">Shop</a>
+        <a [routerLink]="'/upcoming'">Upcoming</a>
+      </nav>
+    </section>
+
+    <!-- Shop Categories -->
+    <section class="footer-col">
+      <h3 class="col-title">Shop Categories</h3>
+      <ul class="tags">
+        <li><a [routerLink]="'/shop'">Tops</a></li>
+        <li><a [routerLink]="'/shop'">Dresses</a></li>
+        <li><a [routerLink]="'/shop'">Skirts</a></li>
+        <li><a [routerLink]="'/shop'">Pants</a></li>
+        <li><a [routerLink]="'/shop'">Jackets</a></li>
+        <li><a [routerLink]="'/shop'">Satin</a></li>
+        <li><a [routerLink]="'/shop'">Velvet</a></li>
+      </ul>
+    </section>
+
+    <!-- Contact & Social -->
+    <section class="footer-col">
+      <h3 class="col-title">Contact</h3>
+      <address class="contact">
+        <a [href]="brandProfiles.whatsapp" target="_blank" rel="noopener" class="contact-link">
+          <span class="icon">
+            <!-- WhatsApp -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22a9.95 9.95 0 0 0 9.94-9.94A9.95 9.95 0 0 0 12 2.12 9.95 9.95 0 0 0 2.06 12.06 9.95 9.95 0 0 0 12 22Z" stroke="currentColor" stroke-width="1.6"/><path d="M7.9 9.9c.2-.5.6-.9 1.1-.7s.9 1.1 1.1 1.4c.2.3-.1.6-.3.8-.1.1-.3.3-.2.5.2.5.9 1.4 1.6 1.8.1.1.4 0 .5-.2.2-.2.5-.5.8-.3.3.2 1.4.8 1.4 1.1s-.2 1-.7 1.1c-.5.2-1.1.1-1.7 0-1.7-.5-3.8-2.7-4.3-4.4-.2-.6-.3-1.2-.1-1.7Z" fill="currentColor"/></svg>
+          </span>
+          WhatsApp us
+        </a>
+        <a [href]="brandProfiles.email" class="contact-link">
+          <span class="icon">
+            <!-- Mail -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Email
+        </a>
+      </address>
+
+      <div class="social">
+        <a [href]="brandProfiles.facebook" target="_blank" rel="noopener" aria-label="Facebook" class="social-link">
+          <!-- FB -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v3H8v3h3v6h3v-6h3v-3h-3V9Z" fill="currentColor"/></svg>
+        </a>
+        <a [href]="brandProfiles.instagram" target="_blank" rel="noopener" aria-label="Instagram" class="social-link">
+          <!-- IG -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>
+        </a>
+        <a [href]="brandProfiles.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">
+          <!-- LI -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="7" y="10" width="2" height="6" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><path d="M12 16v-3c0-1.1.9-2 2-2s2 .9 2 2v3h-2v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Legal row -->
+  <div class="legal">
+    <div class="container legal-inner">
+      <small>© {{ currentYear }} HeshD Fashions — All rights reserved.</small>
+      <div class="links">
+        <a [routerLink]="'/'">Terms</a>
+        <a [routerLink]="'/'">Privacy</a>
+        <button class="to-top" (click)="scrollToTop()" aria-label="Back to top">↑ Back to top</button>
+      </div>
+    </div>
+  </div>
+</footer>

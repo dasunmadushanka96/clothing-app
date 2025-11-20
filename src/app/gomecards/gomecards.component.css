@@ -1,0 +1,129 @@
+/* Container & layout */
+.features {
+  margin-top: 36px;
+  margin-bottom: 28px;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  height: 420px;
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+  background: #f7f7f7;
+  cursor: pointer;
+  isolation: isolate; /* ensure overlays compose nicely */
+}
+
+/* Background layer (parallax push) */
+.feature-card .bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1.02);
+  transition: transform 260ms ease, filter 200ms ease;
+  will-change: transform;
+}
+
+/* Assign images per card (replace with your assets) */
+.card-shop .bg {
+  background-image: url('/assests/5.webp'); /* or .jpg/.png */
+}
+.card-new .bg {
+  background-image: url('/assests/3.webp');
+}
+
+/* Dark overlay for readability */
+.feature-card .overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.18) 40%, rgba(0,0,0,0.28) 100%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Content block */
+.feature-card .content {
+  position: absolute;
+  z-index: 2;
+  inset: auto 24px 24px 24px; /* bottom area */
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+.feature-card .title {
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 2.2vw, 28px);
+  margin: 0 0 8px;
+  letter-spacing: .4px;
+}
+.feature-card .desc {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #eaeaea;
+  margin: 0 0 14px;
+}
+.feature-card .cta {
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 600;
+  letter-spacing: .25px;
+}
+
+/* Hover polish */
+.feature-card:hover .bg {
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1.06);
+  filter: saturate(1.02) contrast(1.03);
+}
+
+/* --- Water push ripple effect --- */
+.feature-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* under content but above bg */
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255,255,255,0.28) 0px,
+    rgba(255,255,255,0.18) 80px,
+    rgba(255,255,255,0.10) 140px,
+    transparent 220px
+  );
+  transform: scale(0.95);
+}
+.feature-card:hover::after {
+  animation: ripple 720ms ease-out;
+}
+@keyframes ripple {
+  0%   { opacity: .35; transform: scale(.94); }
+  60%  { opacity: .18; transform: scale(1.15); }
+  100% { opacity: 0;   transform: scale(1.28); }
+}
+
+/* Responsive: stack cards on small screens */
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .feature-card {
+    height: 360px;
+  }
+}
+@media (max-width: 576px) {
+  .feature-card {
+    height: 320px;
+  }
+  .feature-card .content { inset: auto 16px 16px 16px; }
+  .feature-card .desc    { font-size: .95rem; }
+}
